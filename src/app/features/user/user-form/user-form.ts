@@ -19,6 +19,7 @@ import {
 } from 'lucide-angular';
 import { Role } from '../../../core/models/role.model';
 import { TranslatePipe } from '@ngx-translate/core';
+import { environment } from '../../../../environments/environment';
 @Component({
   selector: 'app-user-form',
   imports: [CommonModule, FormsModule, LucideAngularModule, ReactiveFormsModule, TranslatePipe],
@@ -96,7 +97,7 @@ export class UserForm implements OnChanges {
     });
 
     this.avatarPreview = this.userData.avatar
-      ? `http://localhost:5000${this.userData.avatar}`
+      ? `${environment.fileUrl}${this.userData.avatar}`
       : null;
 
     const passwordControl = this.userForm.get('password');
