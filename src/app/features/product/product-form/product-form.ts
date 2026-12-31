@@ -23,6 +23,7 @@ import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CategoryService } from '../../../core/services/category.service';
 import { SupplierService } from '../../../core/services/supplier.service';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-product-form',
@@ -119,7 +120,7 @@ export class ProductForm implements OnChanges {
     });
 
     this.imagePreview = this.productData.image
-      ? `http://localhost:5000${this.productData.image}`
+      ? `${environment.fileUrl}${this.productData.image}`
       : null;
   }
 

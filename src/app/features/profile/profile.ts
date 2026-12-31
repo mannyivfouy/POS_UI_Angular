@@ -10,11 +10,19 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 import { Camera, Eye, EyeOff, LucideAngularModule, User } from 'lucide-angular';
 import { UserService } from '../../core/services/user.service';
-import { ConfirmDialog } from "../../shared/components/confirm-dialog/confirm-dialog";
+import { ConfirmDialog } from '../../shared/components/confirm-dialog/confirm-dialog';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-profile',
-  imports: [LucideAngularModule, CommonModule, FormsModule, ReactiveFormsModule, TranslatePipe, ConfirmDialog],
+  imports: [
+    LucideAngularModule,
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    TranslatePipe,
+    ConfirmDialog,
+  ],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
@@ -33,7 +41,7 @@ export class Profile implements OnChanges {
   avatarPreview: string | null = null;
 
   isPasswordVisible = false;
-  showSuccessDialog = false
+  showSuccessDialog = false;
 
   constructor(
     private fb: FormBuilder,
@@ -70,7 +78,7 @@ export class Profile implements OnChanges {
           phone: user.phone,
         });
 
-        this.avatarPreview = user.avatar ? `http://localhost:5000${user.avatar}` : null;
+        this.avatarPreview = user.avatar ? `${environment.fileUrl}${user.avatar}` : null;
       },
 
       error: (err) => {
@@ -134,7 +142,7 @@ export class Profile implements OnChanges {
     });
   }
 
-  closeSuccessDialog(){
-    this.showSuccessDialog = false
+  closeSuccessDialog() {
+    this.showSuccessDialog = false;
   }
 }
